@@ -5,13 +5,13 @@ import { authOptions } from "@/lib/auth";
 import { supabaseAdmin } from "@/lib/supabase";
 import { parseBody } from "@/lib/validate";
 import { getSettings } from "@/lib/settings";
-import { BILLING_PERIODS, monthlyPriceGhs, periodPriceGhs, tierOf, toPesewas, type BillingMonths } from "@/lib/subscription";
+import { BILLING_PERIODS, monthlyPriceGhs, periodLabel, periodPriceGhs, tierOf, toPesewas, type BillingMonths } from "@/lib/subscription";
 
 // The browser only chooses the period; the amount is always worked out here
 // from the school's agreed/tier price, so it can't be tampered with.
 const schema = z.object({
   phone: z.string().trim().min(1, "Enter your MoMo number.").max(20),
-  months: z.number().int().refine((m) => (BILLING_PERIODS as readonly number[]).includes(m), "Choose 1, 3, 6 or 12 months."),
+  months: z.number().int().refine((m) => (BILLING_PERIODS as readonly number[]).includes(m), "Choose 1 term, 2 terms or a full year."),
 });
 
 // Paystack's provider codes: mtn, vod (Telecel), atl (AirtelTigo / AT Money)
@@ -96,7 +96,7 @@ export async function POST(req: NextRequest) {
           customer_name: userName,
           custom_fields: [
             { display_name: "School ID", variable_name: "school_id", value: schoolId },
-            { display_name: "Period", variable_name: "months", value: `${months} month(s)` },
+            { display_name: "Period", variable_name: "months", value: `${periodLabel(months)} (${months} months)` },
             { display_name: "Customer", variable_name: "customer_name", value: userName },
           ],
         },

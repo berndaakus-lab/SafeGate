@@ -12,7 +12,7 @@ type Period = { months: BillingMonths; amount: number };
 const fmt = (n: number) => n.toLocaleString("en-GH", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 export default function SubscribeForm({ periods }: { periods: Period[] }) {
-  const [months, setMonths] = useState<BillingMonths>(periods[0]?.months ?? 1);
+  const [months, setMonths] = useState<BillingMonths>(periods[0]?.months ?? 4);
   const [phone, setPhone] = useState("");
   const [phase, setPhase] = useState<Phase>("idle");
   const [message, setMessage] = useState("");
@@ -162,8 +162,8 @@ export default function SubscribeForm({ periods }: { periods: Period[] }) {
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
       <fieldset>
-        <legend className="block text-sm font-medium text-slate-700 mb-2">How long do you want to pay for?</legend>
-        <div className="grid grid-cols-2 gap-2">
+        <legend className="block text-sm font-medium text-slate-700 mb-2">How many terms do you want to pay for?</legend>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
           {periods.map((p) => {
             const active = p.months === months;
             return (
@@ -182,6 +182,7 @@ export default function SubscribeForm({ periods }: { periods: Period[] }) {
                   </span>
                 )}
                 <span className="block text-sm font-semibold text-slate-900">{PERIOD_LABEL[p.months]}</span>
+                <span className="block text-xs text-slate-400 mt-0.5">{p.months} months</span>
                 <span className="block text-xs text-slate-500 mt-0.5 tabular-nums">GHS {fmt(p.amount)}</span>
               </button>
             );
@@ -205,7 +206,7 @@ export default function SubscribeForm({ periods }: { periods: Period[] }) {
       </div>
 
       <div className="bg-slate-50 rounded-xl px-4 py-3 flex items-center justify-between">
-        <span className="text-sm text-slate-600">Total for {PERIOD_LABEL[selected.months]}</span>
+        <span className="text-sm text-slate-600">{PERIOD_LABEL[selected.months]} total</span>
         <span className="font-bold text-slate-900 tabular-nums">GHS {fmt(selected.amount)}</span>
       </div>
 

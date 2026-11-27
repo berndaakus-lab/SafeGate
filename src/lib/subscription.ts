@@ -3,15 +3,23 @@ type Settings = Record<string, string>;
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
-export const BILLING_PERIODS = [1, 3, 6, 12] as const;
+/** A school term is billed as 4 months, so three terms cover the whole year. */
+export const TERM_MONTHS = 4;
+
+/** What a school can pay for, in months: 1 term, 2 terms or a full year. */
+export const BILLING_PERIODS = [4, 8, 12] as const;
 export type BillingMonths = (typeof BILLING_PERIODS)[number];
 
 export const PERIOD_LABEL: Record<BillingMonths, string> = {
-  1: "1 month",
-  3: "3 months",
-  6: "6 months",
-  12: "12 months",
+  4: "1 term",
+  8: "2 terms",
+  12: "Full year",
 };
+
+/** Label for any recorded payment, including older 1, 3 and 6 month ones. */
+export function periodLabel(months: number): string {
+  return PERIOD_LABEL[months as BillingMonths] ?? `${months} month${months === 1 ? "" : "s"}`;
+}
 
 export const TIERS = {
   standard: { label: "Standard", sub: "Up to 100 students", setting: "tier_standard_monthly" },

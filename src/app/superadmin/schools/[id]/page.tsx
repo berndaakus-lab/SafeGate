@@ -15,7 +15,7 @@ import DeleteSchoolButton from "./DeleteSchoolButton";
 import SchoolLogo from "@/components/SchoolLogo";
 import SchoolLogoEditor from "./SchoolLogoEditor";
 import AddStaffPanel from "./AddStaffPanel";
-import { TIERS, monthlyPriceGhs, type Tier } from "@/lib/subscription";
+import { TIERS, monthlyPriceGhs, periodLabel, type Tier } from "@/lib/subscription";
 
 export const dynamic = "force-dynamic";
 
@@ -209,7 +209,7 @@ export default async function ManageSchoolPage({ params }: { params: Promise<{ i
                   {payments.map((p: any) => (
                     <tr key={p.reference}>
                       <td className="py-2 text-slate-600">{formatDate(p.paid_at ?? p.created_at)}</td>
-                      <td className="py-2 text-slate-600">{p.months} month{p.months === 1 ? "" : "s"}</td>
+                      <td className="py-2 text-slate-600">{periodLabel(p.months)}</td>
                       <td className="py-2 text-slate-900 tabular-nums">GHS {(p.amount_pesewas / 100).toLocaleString()}</td>
                       <td className="py-2">
                         <span
