@@ -10,6 +10,7 @@ import Link from "next/link";
 import { formatDate } from "@/lib/utils";
 import {
   BILLING_PERIODS,
+  TERM_MONTHS,
   TIERS,
   monthlyPriceGhs,
   periodPriceGhs,
@@ -92,8 +93,8 @@ export default async function SubscribePage() {
             {monthly && (
               <div className="text-right">
                 <p className="text-blue-200 text-xs mb-1">{school?.custom_price ? "Your agreed price" : "Price"}</p>
-                <p className="text-white font-black text-xl">GHS {monthly.toLocaleString()}</p>
-                <p className="text-blue-200 text-xs">/month</p>
+                <p className="text-white font-black text-xl">GHS {periodPriceGhs(monthly, TERM_MONTHS).toLocaleString()}</p>
+                <p className="text-blue-200 text-xs">/term</p>
               </div>
             )}
           </div>
@@ -112,7 +113,7 @@ export default async function SubscribePage() {
             <>
               <h2 className="font-semibold text-slate-900 mb-1">Pay via Mobile Money</h2>
               <p className="text-sm text-slate-400 mb-5">
-                Choose how long to pay for, then enter your MoMo number. Approve the prompt on your phone to confirm.
+                Choose how many terms to pay for, then enter your MoMo number. Approve the prompt on your phone to confirm.
               </p>
               <SubscribeForm periods={periods} />
             </>

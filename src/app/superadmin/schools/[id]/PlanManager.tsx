@@ -172,10 +172,10 @@ export default function PlanManager({
       <div className="rounded-xl border border-slate-100 bg-slate-50 px-4 py-3">
         <p className="text-xs font-medium text-slate-600 mb-2">What the school pays online</p>
         {monthly ? (
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-sm">
+          <div className="grid grid-cols-3 gap-2 text-sm">
             {BILLING_PERIODS.map((m) => (
               <div key={m}>
-                <p className="text-xs text-slate-500">{PERIOD_LABEL[m]}</p>
+                <p className="text-xs text-slate-500">{PERIOD_LABEL[m]} ({m} months)</p>
                 <p className="font-semibold text-slate-900 tabular-nums">GHS {periodPriceGhs(monthly, m).toLocaleString()}</p>
               </div>
             ))}

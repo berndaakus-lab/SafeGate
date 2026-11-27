@@ -72,7 +72,7 @@ export default function SettingsClient({ settings }: { settings: Settings }) {
           <h2 className="font-semibold text-slate-900">Pricing Tiers</h2>
         </div>
         <p className="text-xs text-slate-400 mb-6">
-          For internal use and proposals only, prices are not shown publicly. Schools pay the monthly price × months (1, 3, 6 or 12), no discounts; a school&apos;s agreed price overrides these.
+          For internal use and proposals only, prices are not shown publicly. Schools pay by term: 1 term is the monthly price × 4, 2 terms × 8 and a full year × 12, no discounts; a school&apos;s agreed price overrides these.
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
           <div className="space-y-3 bg-slate-50 rounded-xl p-4">
