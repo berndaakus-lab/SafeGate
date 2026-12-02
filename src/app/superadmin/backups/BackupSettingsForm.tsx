@@ -173,6 +173,22 @@ export default function BackupSettingsForm({ initial, nextRun }: { initial: Back
         automatic backup.
       </p>
 
+      <label className="flex items-start gap-3 mt-6 p-4 rounded-xl border border-red-100 bg-red-50/50 cursor-pointer">
+        <input
+          type="checkbox"
+          checked={config.restoreEnabled}
+          onChange={(e) => set("restoreEnabled", e.target.checked)}
+          className="mt-1 w-4 h-4 accent-red-600"
+        />
+        <span>
+          <span className="block text-sm font-semibold text-slate-900">Allow restoring backups</span>
+          <span className="block text-xs text-slate-600 mt-0.5">
+            Off by default. While off, the Restore buttons are hidden and the server refuses restores. Turn it on only
+            when you need to restore a school, then turn it off again.
+          </span>
+        </span>
+      </label>
+
       <div className="flex flex-col-reverse sm:flex-row sm:items-center justify-end gap-3 mt-6">
         {!valid && <p className="text-sm text-red-600">Fill in each number within its range.</p>}
         {message && (

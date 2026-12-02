@@ -18,6 +18,8 @@ export const backupConfigSchema = z.object({
   keepWeekly: z.number().int().min(0).max(52),
   /** Also keep the newest backup of each of the last N months */
   keepMonthly: z.number().int().min(0).max(24),
+  /** Safety switch: the Restore button only works while this is on */
+  restoreEnabled: z.boolean(),
 });
 
 export type BackupConfig = z.infer<typeof backupConfigSchema>;
@@ -29,6 +31,7 @@ export const DEFAULT_BACKUP_CONFIG: BackupConfig = {
   keepRecent: 7,
   keepWeekly: 4,
   keepMonthly: 3,
+  restoreEnabled: false,
 };
 
 export const WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
