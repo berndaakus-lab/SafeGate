@@ -1,5 +1,6 @@
 import { gzipSync } from "node:zlib";
 import { supabaseAdmin } from "./supabase";
+import { encryptBackup } from "./backup-crypto";
 import { BACKUP_SETTINGS_KEY, lastScheduledAt, parseBackupConfig, type BackupConfig } from "./backup-config";
 
 // Per-school backups, stored as gzipped JSON in the private "backups" bucket
@@ -17,10 +18,11 @@ const MANUAL_REPEAT_MS = 10 * 60 * 1000;
 
 // Retention, per school (the recent/weekly/monthly counts come from the settings)
 const KEEP_MANUAL_MS = 7 * 24 * 60 * 60 * 1000;
+const KEEP_PRE_RESTORE_MS = 30 * 24 * 60 * 60 * 1000;
 const KEEP_FAILED_MS = 30 * 24 * 60 * 60 * 1000;
 
 type Row = Record<string, any>;
-export type BackupTrigger = "auto" | "manual";
+export type BackupTrigger = "auto" | "manual" | "pre-restore";
 
 /* ------------------------------------------------------------------ */
 /* Export                                                              */
@@ -139,12 +141,16 @@ export async function backupSchool(schoolId: string, trigger: BackupTrigger): Pr
       row_counts: rowCounts,
       tables,
     };
-    const file = gzipSync(Buffer.from(JSON.stringify(payload)));
-    const path = `${schoolId}/${createdAt.toISOString().replace(/[:.]/g, "-")}-${trigger}.json.gz`;
+    const zipped = gzipSync(Buffer.from(JSON.stringify(payload)));
+    const encryptedFile = encryptBackup(zipped); // null when BACKUP_KEY isn't set
+    const file = encryptedFile ?? zipped;
+    const encrypted = encryptedFile !== null;
+    const path = `${schoolId}/${createdAt.toISOString().replace(/[:.]/g, "-")}-${trigger}.json.gz${encrypted ? ".enc" : ""}`;
 
-    const { error: uploadError } = await supabaseAdmin.storage
-      .from(BACKUP_BUCKET)
-      .upload(path, file, { contentType: "application/gzip", upsert: false });
+    const { error: uploadError } = await supabaseAdmin.storage.from(BACKUP_BUCKET).upload(path, file, {
+      contentType: encrypted ? "application/octet-stream" : "application/gzip",
+      upsert: false,
+    });
     if (uploadError) throw new Error(`Upload failed: ${uploadError.message}`);
 
     const { data: row, error: insertError } = await supabaseAdmin
@@ -155,6 +161,7 @@ export async function backupSchool(schoolId: string, trigger: BackupTrigger): Pr
         trigger,
         status: "success",
         path,
+        encrypted,
         size_bytes: file.length,
         row_counts: rowCounts,
         created_at: createdAt.toISOString(),
@@ -294,8 +301,8 @@ function isoWeekStart(d: Date) {
 /**
  * Which of one school's successful backups to keep: the newest backup of
  * each of its last `keepRecent` backup days, last `keepWeekly` weeks and
- * last `keepMonthly` months, plus every manual backup from the last 7 days.
- * `rows` must be newest first.
+ * last `keepMonthly` months, plus every manual backup from the last 7 days
+ * and every pre-restore safety backup from the last 30. `rows` must be newest first.
  */
 export function backupsToKeep(
   rows: { id: string; created_at: string; trigger: string }[],
@@ -313,6 +320,11 @@ export function backupsToKeep(
     const weekKey = isoWeekStart(d);
     const monthKey = row.created_at.slice(0, 7);
 
+    if (row.trigger === "pre-restore") {
+      // Safety backups taken before a restore: kept for 30 days, outside the daily/weekly/monthly slots
+      if (now - d.getTime() < KEEP_PRE_RESTORE_MS) keep.add(row.id);
+      continue;
+    }
     if (row.trigger === "manual" && now - d.getTime() < KEEP_MANUAL_MS) keep.add(row.id);
     if (!days.has(dayKey) && days.size < config.keepRecent) {
       days.add(dayKey);
