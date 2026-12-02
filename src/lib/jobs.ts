@@ -5,6 +5,7 @@ import { withRetry } from "./retry";
 import { settlePayment } from "./payments";
 import { subscriptionState } from "./subscription";
 import { formatDate } from "./utils";
+import { runScheduledBackups } from "./backups";
 
 // Vercel Hobby allows only a daily cron, so the app's own traffic drives this
 // job: any page load may trigger it (after the response is sent), and a
@@ -27,6 +28,11 @@ export function scheduleBackgroundJobs() {
       await runSubscriptionJobs();
     } catch (err: any) {
       console.error("[jobs] subscription jobs failed:", err?.message);
+    }
+    try {
+      await runScheduledBackups({ budgetMs: 20_000 });
+    } catch (err: any) {
+      console.error("[jobs] backups failed:", err?.message);
     }
   });
 }
