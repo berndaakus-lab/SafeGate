@@ -1,5 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { runSubscriptionJobs } from "@/lib/jobs";
+import { runScheduledBackups } from "@/lib/backups";
+
+// Backing up every school can take a while; stop starting new ones well
+// before this limit (anything left is picked up by app traffic later).
+export const maxDuration = 300;
+const BACKUP_BUDGET_MS = 230_000;
 
 // Daily safety net (vercel.json). The same jobs normally run from app traffic
 // via scheduleBackgroundJobs(); this covers days with no traffic at all.
@@ -10,11 +16,24 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
+  let subscriptions: unknown;
+  let ok = true;
   try {
-    const result = await runSubscriptionJobs({ force: true });
-    return NextResponse.json(result);
+    subscriptions = await runSubscriptionJobs({ force: true });
   } catch (err: any) {
-    console.error("[cron/daily]", err?.message);
-    return NextResponse.json({ error: "Job failed" }, { status: 500 });
+    console.error("[cron/daily] subscriptions", err?.message);
+    subscriptions = { error: "Job failed" };
+    ok = false;
   }
+
+  let backups: unknown;
+  try {
+    backups = await runScheduledBackups({ force: true, budgetMs: BACKUP_BUDGET_MS });
+  } catch (err: any) {
+    console.error("[cron/daily] backups", err?.message);
+    backups = { error: "Job failed" };
+    ok = false;
+  }
+
+  return NextResponse.json({ subscriptions, backups }, { status: ok ? 200 : 500 });
 }

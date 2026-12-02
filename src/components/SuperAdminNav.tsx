@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { signOutUser } from "@/lib/sign-out";
-import { LayoutDashboard, School, LogOut, Settings, Inbox } from "lucide-react";
+import { LayoutDashboard, School, LogOut, Settings, Inbox, DatabaseBackup } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import HomeLogoLink from "@/components/HomeLogoLink";
@@ -12,6 +12,7 @@ const links: { href: string; label: string; short?: string; icon: LucideIcon }[]
   { href: "/superadmin/dashboard", label: "Dashboard", short: "Home", icon: LayoutDashboard },
   { href: "/superadmin/schools", label: "Schools", icon: School },
   { href: "/superadmin/demo-requests", label: "Leads", icon: Inbox },
+  { href: "/superadmin/backups", label: "Backups", icon: DatabaseBackup },
   { href: "/superadmin/settings", label: "Settings", icon: Settings },
 ];
 
