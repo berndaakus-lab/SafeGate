@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
+import Link from "next/link";
 import { Loader2, CheckCircle2 } from "lucide-react";
 
 export default function ContactForm({ planLabels = {} }: { planLabels?: Record<string, string> }) {
@@ -67,9 +68,11 @@ export default function ContactForm({ planLabels = {} }: { planLabels?: Record<s
         </div>
       )}
       <div>
-        <label className="block text-sm font-medium text-slate-700 mb-1.5">School name *</label>
+        <label htmlFor="school" className="block text-sm font-medium text-slate-700 mb-1.5">School name *</label>
         <input
           required
+          id="school"
+          autoComplete="organization"
           value={form.school}
           onChange={set("school")}
           placeholder="e.g. Innova Montessori School"
@@ -77,9 +80,11 @@ export default function ContactForm({ planLabels = {} }: { planLabels?: Record<s
         />
       </div>
       <div>
-        <label className="block text-sm font-medium text-slate-700 mb-1.5">Your name *</label>
+        <label htmlFor="contact-name" className="block text-sm font-medium text-slate-700 mb-1.5">Your name *</label>
         <input
           required
+          id="contact-name"
+          autoComplete="name"
           value={form.name}
           onChange={set("name")}
           placeholder="Principal / Administrator"
@@ -88,10 +93,12 @@ export default function ContactForm({ planLabels = {} }: { planLabels?: Record<s
       </div>
       <div className="grid grid-cols-2 gap-3">
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1.5">Email *</label>
+          <label htmlFor="email" className="block text-sm font-medium text-slate-700 mb-1.5">Email *</label>
           <input
             required
             type="email"
+            id="email"
+            autoComplete="email"
             value={form.email}
             onChange={set("email")}
             placeholder="you@school.edu.gh"
@@ -99,8 +106,10 @@ export default function ContactForm({ planLabels = {} }: { planLabels?: Record<s
           />
         </div>
         <div>
-          <label className="block text-sm font-medium text-slate-700 mb-1.5">Phone</label>
+          <label htmlFor="phone" className="block text-sm font-medium text-slate-700 mb-1.5">Phone</label>
           <input
+            id="phone"
+            autoComplete="tel"
             value={form.phone}
             onChange={set("phone")}
             placeholder="0244 ..."
@@ -109,8 +118,9 @@ export default function ContactForm({ planLabels = {} }: { planLabels?: Record<s
         </div>
       </div>
       <div>
-        <label className="block text-sm font-medium text-slate-700 mb-1.5">Anything you&apos;d like to know?</label>
+        <label htmlFor="message" className="block text-sm font-medium text-slate-700 mb-1.5">Anything you&apos;d like to know?</label>
         <textarea
+          id="message"
           value={form.message}
           onChange={set("message")}
           rows={3}
@@ -130,6 +140,11 @@ export default function ContactForm({ planLabels = {} }: { planLabels?: Record<s
         {loading ? "Sending..." : "Request Demo, It's Free"}
       </button>
       <p className="text-xs text-center text-slate-400">No commitment. We&apos;ll contact you to schedule a walkthrough.</p>
+      <p className="text-xs text-center text-slate-500">
+        We use these details to reply to your request. See our{" "}
+        <Link href="/privacy" className="text-blue-700 underline underline-offset-2">Privacy Policy</Link> and{" "}
+        <Link href="/terms" className="text-blue-700 underline underline-offset-2">Terms of Service</Link>.
+      </p>
     </form>
   );
 }
