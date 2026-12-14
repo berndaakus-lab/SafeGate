@@ -260,7 +260,7 @@ export default async function PricingPage() {
             {[
               { q: "How much does it cost?", a: "Pricing depends on your school size and needs. Contact us on WhatsApp and we'll give you an exact quote, usually within minutes." },
               { q: "Do I need a credit card to start?", a: "No. Your first month is completely free with no payment details required. We'll reach out before the trial ends." },
-              { q: "What happens after the free month?", a: "We'll contact you to arrange payment via mobile money. Pay for 1, 3, 6 or 12 months at a time, your choice." },
+              { q: "What happens after the free month?", a: "We'll contact you to arrange payment via mobile money. Pay for 1 term, 2 terms or a full year at a time, your choice." },
               { q: "Can parents use VerifyGate for free?", a: "Yes. Parents never pay anything. The school subscription covers every parent, student, and guard account." },
               { q: "Is the price per branch or per school?", a: "Per school campus. Running multiple branches? Contact us and we'll work out a group rate." },
               { q: "Do you support international schools?", a: "Yes, our International plan includes a custom SMS sender ID with your school name, co-branded experience, and a dedicated support contact." },

@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Don't tell visitors which framework the site runs on
+  poweredByHeader: false,
   images: {
     remotePatterns: [
       {

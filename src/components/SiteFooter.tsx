@@ -84,6 +84,7 @@ export default async function SiteFooter() {
               <Link href="/careers" className="block text-slate-400 hover:text-white text-sm transition-colors">Careers</Link>
               <Link href="/get-started" className="block text-slate-400 hover:text-white text-sm transition-colors">Contact</Link>
               <Link href="/privacy" className="block text-slate-400 hover:text-white text-sm transition-colors">Privacy Policy</Link>
+              <Link href="/terms" className="block text-slate-400 hover:text-white text-sm transition-colors">Terms of Service</Link>
             </div>
           </div>
 

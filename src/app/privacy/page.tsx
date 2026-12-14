@@ -8,7 +8,7 @@ import SiteFooter from "@/components/SiteFooter";
 export const dynamic = "force-dynamic";
 
 // Change this date only when the policy text changes
-const LAST_UPDATED = "November 2026";
+const LAST_UPDATED = "December 2026";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -74,6 +74,7 @@ export default async function PrivacyPage() {
               <li><strong>Approval requests:</strong> when a guard asks a parent to approve a pickup, we record the request and the parent&apos;s answer.</li>
               <li><strong>Staff:</strong> name, phone number, email and role for school admins, guards and teachers.</li>
               <li><strong>Notifications:</strong> the device details needed to send you notifications, and a record of which messages were sent and whether they were delivered.</li>
+              <li><strong>Demo requests:</strong> if you ask for a demo on this website: your school&apos;s name, your name, email, phone number (optional), message and the plan you were interested in. We use these to reply to you.</li>
               <li><strong>Sign-in information:</strong> a session cookie that keeps you signed in for a short time while you use the app.</li>
             </ul>
           </div>
